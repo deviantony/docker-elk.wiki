@@ -2,6 +2,10 @@
 
 This project supports a single-node Elasticsearch cluster by default. Following the instructions in this page, you will be able to scale that cluster up and add extra nodes to your cluster.
 
+![ES multi replicas](https://www.elastic.co/guide/en/elasticsearch/guide/master/images/elas_4404.png)
+
+*image source: [Elasticsearch: The Definitive Guide » Replica Shards](https://www.elastic.co/guide/en/elasticsearch/guide/master/replica-shards.html)*
+
 ## Discovery
 
 Although the multicast plugin was [removed in Elasticsearch 5.2](https://www.elastic.co/guide/en/elasticsearch/reference/5.2/breaking_50_plugins.html#_multicast_plugin_removed), is still possible to leverage the Docker internal DNS together with the [unicast Zen discovery](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-network.html) mechanism.
@@ -55,4 +59,4 @@ Your extra nodes should automatically join the current master:
 
 If you're using the `x-pack` branch, all nodes will show up in Kibana's Monitoring app:
 
-![es_cluster_docker](https://cloud.githubusercontent.com/assets/3299086/23909321/b2b339e8-08d6-11e7-9670-595a17ee9eb1.png)
+![ES cluster Kibana](https://cloud.githubusercontent.com/assets/3299086/23909321/b2b339e8-08d6-11e7-9670-595a17ee9eb1.png)
