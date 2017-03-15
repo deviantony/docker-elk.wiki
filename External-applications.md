@@ -6,18 +6,18 @@ This page describes how to consume the ELK services from applications started ou
 
 ### About the default bridge network
 
-Docker Compose creates a bridge network used by the services from the ELK stack. This network is named after the directory that contains the `docker-compose.yml` file (without hyphens or underscores), followed by the predefined network name `_docker_elk`.
+Docker Compose creates a bridge network used by the services from the ELK stack. This network is named after the directory that contains the `docker-compose.yml` file (without hyphens or underscores), followed by the predefined network name `_elk`.
 
-For instance, if you cloned the repository inside a directory called `elk-stack`, the name of the bridge network dedicated to the ELK stack will be called `elkstack_docker_elk`.
+For instance, if you cloned the repository inside a directory called `elk-stack`, the name of the bridge network dedicated to the ELK stack will be `elkstack_elk`.
 
 To list the networks available to Docker, execute the following command:
 ```
 ❯ docker network ls
-NETWORK ID          NAME                   DRIVER              SCOPE
-4e7f482eec96        bridge                 bridge              local
-16a574ecd253        dockerelk_docker_elk   bridge              local
-6507e865135e        host                   host                local
-87535838ad3a        none                   null                local
+NETWORK ID          NAME              DRIVER              SCOPE
+4e7f482eec96        bridge            bridge              local
+16a574ecd253        dockerelk_elk     bridge              local
+6507e865135e        host              host                local
+87535838ad3a        none              null                local
 ```
 
 ### Connecting containers to an arbitrary network
@@ -26,7 +26,7 @@ In order to be able to communicate with the services from the ELK stack, externa
 
 From the Docker CLI, this translates to:
 ```
-❯ docker run --name myapp --network dockerelk_docker_elk nginx:alpine
+❯ docker run --name myapp --network dockerelk_elk nginx:alpine
 ```
 
 In a Docker Compose file, one can specify [`external` networks](https://docs.docker.com/compose/compose-file/#external-1) in order to use networks created outside of the current Compose:
@@ -42,7 +42,7 @@ services:
 networks:
   elk:
     external:
-      name: dockerelk_docker_elk
+      name: dockerelk_elk
 ```
 
 In both cases, one can verify that the name of the ELK services can actually be resolved from the newly created container:
@@ -79,7 +79,7 @@ services:
 networks:
   elk:
     external:
-      name: dockerelk_docker_elk
+      name: dockerelk_elk
 ```
 
 Open your browser at the following address: http://localhost:9000, and use the following host address in the *Hosts* field: `http://elasticsearch:9200`.
