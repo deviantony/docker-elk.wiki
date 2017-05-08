@@ -6,11 +6,32 @@ This project supports a single-node Elasticsearch cluster by default. Following 
 
 *image source: [Elasticsearch: The Definitive Guide » Replica Shards](https://www.elastic.co/guide/en/elasticsearch/guide/master/replica-shards.html)*
 
+## Prerequisites
+
+### Increase `vm.max_map_count`
+
+One must increase the `vm.max_map_count` kernel setting on all Docker hosts running Elasticsearch in order to pass the [bootstrap checks](https://www.elastic.co/guide/en/elasticsearch/reference/current/bootstrap-checks.html) triggered by the production mode.
+To do this follow the recommended instructions from the Elastic documentation: [Install Elasticsearch with Docker](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#docker-cli-run-prod-mode)
+
+### Enable Zen discovery
+
+Use the [`zen`](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-discovery-zen.html) discovery plugin instead of `single-node`, the default in the included [Elasticsearch configuration file](https://github.com/deviantony/docker-elk/blob/master/elasticsearch/config/elasticsearch.yml#L16). This can be changed whether directly in the configuration file or via an environment variable:
+
+Example:
+```yml
+# docker-compose.yml
+
+  elasticsearch:
+    environment:
+      # use 'zen' discovery plugin
+      discovery.type: zen
+```
+
 ## Discovery
 
 Although the multicast plugin was [removed in Elasticsearch 5.2](https://www.elastic.co/guide/en/elasticsearch/reference/5.2/breaking_50_plugins.html#_multicast_plugin_removed), is still possible to leverage the Docker internal DNS together with the [unicast Zen discovery](https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-network.html) mechanism.
 
-For that, simply set the `discovery.zen.ping.unicast.hosts` Elasticsearch setting to the name of your Elasticsearch compose service, either via an environment variable or inside the `elasticsearch.yml ` configuration file.
+For that, simply set the `discovery.zen.ping.unicast.hosts` Elasticsearch setting to the name of your Elasticsearch compose service, either via an environment variable or in the `elasticsearch.yml ` configuration file.
 
 Example:
 ```yml
