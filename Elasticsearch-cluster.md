@@ -1,6 +1,6 @@
-# Scaling up Elasticsearch
+# Scaling out Elasticsearch
 
-This project supports a single-node Elasticsearch cluster by default. Following the instructions in this page, you will be able to scale that cluster up and add extra nodes to your cluster.
+This project supports a single-node Elasticsearch cluster by default. Following the instructions in this page, you will be able to scale out that cluster by adding extra nodes.
 
 ![ES multi replicas](https://www.elastic.co/guide/en/elasticsearch/guide/master/images/elas_4404.png)
 
@@ -45,7 +45,7 @@ Example:
 
 ## Port mapping
 
-The default docker-compose file uses static host port mapping for the `elasticsearch` service. This prevents service upscaling because a single port can be mapped only once on the host. Instead, you have to either disable port mapping completely, or let Docker map container ports to random host ports in order to prevent clashes.
+The default docker-compose file uses static host port mapping for the `elasticsearch` service. This prevents service outscaling because a single port can be mapped only once on the host. Instead, you have to either disable port mapping completely, or let Docker map container ports to random host ports in order to prevent clashes.
 
 Example:
 ```yml
@@ -58,9 +58,9 @@ Example:
       - "9300"
 ```
 
-## Scaling up
+## Scaling out
 
-Once the ELK stack is fully started, scale the `elasticsearch` service up:
+Once the ELK stack is fully started, scale out the `elasticsearch` service:
 
 ```
 ❯ docker-compose scale elasticsearch=3
