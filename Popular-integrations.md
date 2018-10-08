@@ -12,7 +12,7 @@ This page describes how to install and configure some popular plugins for the El
 
 ## SENTINL
 
-[Sentinl](https://github.com/sirensolutions/sentinl) is and alerting & reporting app for Kibana.
+[Sentinl](https://github.com/sirensolutions/sentinl) is an alerting & reporting app for Kibana.
 
 ### Installation
 
