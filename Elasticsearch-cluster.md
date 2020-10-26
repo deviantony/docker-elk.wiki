@@ -32,15 +32,15 @@ Example (Swarm mode):
 
   elasticsearch:
     environment:
-      # set a predictable node name
-      node.name: elk_elasticsearch.{{.Task.Slot}}
-      # disable single-node discovery
-      discovery.type: ''
       # Force publishing on the 'elk' overlay.
       network.publish_host: _eth0_
-      # use internal Docker round-robin DNS for unicast discovery
+      # Set a predictable node name.
+      node.name: elk_elasticsearch.{{.Task.Slot}}
+      # Disable single-node discovery.
+      discovery.type: ''
+      # Use internal Docker round-robin DNS for unicast discovery.
       discovery.seed_hosts: tasks.elasticsearch
-      # define initial masters, assuming a cluster size of at least 3
+      # Define initial masters, assuming a cluster size of at least 3.
       cluster.initial_master_nodes: elk_elasticsearch.1,elk_elasticsearch.2,elk_elasticsearch.3
 ```
 
