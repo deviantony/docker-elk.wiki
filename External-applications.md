@@ -11,8 +11,9 @@ Docker Compose creates a bridge network used by the services from the ELK stack.
 For instance, if you cloned the repository inside a directory called `elk-stack`, the name of the bridge network dedicated to the ELK stack will be `elkstack_elk`.
 
 To list the networks available to Docker, execute the following command:
-```
-❯ docker network ls
+
+```console
+$ docker network ls
 NETWORK ID          NAME              DRIVER              SCOPE
 4e7f482eec96        bridge            bridge              local
 16a574ecd253        dockerelk_elk     bridge              local
@@ -25,12 +26,14 @@ NETWORK ID          NAME              DRIVER              SCOPE
 In order to be able to communicate with the services from the ELK stack, external containers must be connected to the same bridge network as the one used by these services.
 
 From the Docker CLI, this translates to:
-```
-❯ docker run --name myapp --network dockerelk_elk nginx:alpine
+
+```console
+$ docker run --name myapp --network dockerelk_elk nginx:alpine
 ```
 
 In a Docker Compose file, one can specify [`external` networks](https://docs.docker.com/compose/compose-file/#external-1) in order to use networks created outside of the current Compose:
-```
+
+```yaml
 # docker-compose.yml
 
 services:
@@ -46,8 +49,9 @@ networks:
 ```
 
 In both cases, one can verify that the name of the ELK services can actually be resolved from the newly created container:
-```
-❯ docker exec myapp nslookup logstash
+
+```console
+$ docker exec myapp nslookup logstash
 Server:         127.0.0.11
 Address:        127.0.0.11#53
 
@@ -63,7 +67,8 @@ Address: 172.18.0.3
 [Cerebro](https://github.com/lmenezes/cerebro) is a web administration tool for Elasticsearch. It replaces the older [kopf](https://github.com/lmenezes/elasticsearch-kopf) plugin.
 
 Launch the application with the following Docker Compose file:
-```yml
+
+```yaml
 # docker-compose.yml
 
 version: '3'
