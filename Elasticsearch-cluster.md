@@ -23,70 +23,70 @@ Instead, it is necessary to follow the approach described at [Start a multi-node
 ```yaml
 # docker-compose.yml
 
-  elasticsearch_1:
+  elasticsearch01:
     build:
       context: elasticsearch/
       args:
         ELASTIC_VERSION: ${ELASTIC_VERSION}
     volumes:
       - ./elasticsearch/config/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml:ro,z
-      - elasticsearch_1:/usr/share/elasticsearch/data:z
+      - elasticsearch01:/usr/share/elasticsearch/data:z
     ports:
       - 9200:9200
     environment:
       ES_JAVA_OPTS: -Xms512m -Xmx512m
       ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:-}
       # Set a deterministic node name.
-      node.name: elasticsearch_1
+      node.name: elasticsearch01
       # Use other cluster nodes for unicast discovery.
-      discovery.seed_hosts: elasticsearch_2,elasticsearch_3
+      discovery.seed_hosts: elasticsearch02,elasticsearch03
       # Define initial masters, assuming a cluster size of at least 3.
-      cluster.initial_master_nodes: elasticsearch_1,elasticsearch_2,elasticsearch_3
+      cluster.initial_master_nodes: elasticsearch01,elasticsearch02,elasticsearch03
     networks:
       - elk
 
-  elasticsearch_2:
+  elasticsearch02:
     build:
       context: elasticsearch/
       args:
         ELASTIC_VERSION: ${ELASTIC_VERSION}
     volumes:
       - ./elasticsearch/config/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml:ro,z
-      - elasticsearch_2:/usr/share/elasticsearch/data:z
+      - elasticsearch02:/usr/share/elasticsearch/data:z
     environment:
       ES_JAVA_OPTS: -Xms512m -Xmx512m
       # Set a deterministic node name.
-      node.name: elasticsearch_2
+      node.name: elasticsearch02
       # Use other cluster nodes for unicast discovery.
-      discovery.seed_hosts: elasticsearch_1,elasticsearch_3
+      discovery.seed_hosts: elasticsearch01,elasticsearch03
       # Define initial masters, assuming a cluster size of at least 3.
-      cluster.initial_master_nodes: elasticsearch_1,elasticsearch_2,elasticsearch_3
+      cluster.initial_master_nodes: elasticsearch01,elasticsearch02,elasticsearch03
     networks:
       - elk
 
-  elasticsearch_3:
+  elasticsearch03:
     build:
       context: elasticsearch/
       args:
         ELASTIC_VERSION: ${ELASTIC_VERSION}
     volumes:
       - ./elasticsearch/config/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml:ro,z
-      - elasticsearch_3:/usr/share/elasticsearch/data:z
+      - elasticsearch03:/usr/share/elasticsearch/data:z
     environment:
       ES_JAVA_OPTS: -Xms512m -Xmx512m
       # Set a deterministic node name.
-      node.name: elasticsearch_3
+      node.name: elasticsearch03
       # Use other cluster nodes for unicast discovery.
-      discovery.seed_hosts: elasticsearch_1,elasticsearch_2
+      discovery.seed_hosts: elasticsearch01,elasticsearch02
       # Define initial masters, assuming a cluster size of at least 3.
-      cluster.initial_master_nodes: elasticsearch_1,elasticsearch_2,elasticsearch_3
+      cluster.initial_master_nodes: elasticsearch01,elasticsearch02,elasticsearch03
     networks:
       - elk
 
 volumes:
-  elasticsearch_1:
-  elasticsearch_2:
-  elasticsearch_3:
+  elasticsearch01:
+  elasticsearch02:
+  elasticsearch03:
 ```
 
 ### Swarm mode
@@ -162,7 +162,7 @@ Creating docker-elk_logstash_1      ... done
 The cluster should bootstrap:
 
 ```console
-$ docker-compose logs elasticsearch_2
+$ docker-compose logs elasticsearch02
 ```
 
 _(prettyfied log entry)_
@@ -171,13 +171,13 @@ _(prettyfied log entry)_
 {
   "@timestamp": "2022-11-17T17:00:45.768Z",
   "log.level": "INFO",
-  "message": "master node changed {previous [], current [{elasticsearch_2}{nNcPzsX_Suqhf8a1e_-reg}{yoPMF3tcRwiAoAVA4dARvQ}{elasticsearch_2}{172.21.0.2}{172.21.0.2:9300}{cdfhilmrstw}]}, added {{elasticsearch_2}{nNcPzsX_Suqhf8a1e_-reg}{yoPMF3tcRwiAoAVA4dARvQ}{elasticsearch_2}{172.21.0.2}{172.21.0.2:9300}{cdfhilmrstw}, {elasticsearch_3}{83n5XFMrSnuF4Qo5rQUB7Q}{nQphI1KSRkSBGaApKIMyjA}{elasticsearch_3}{172.21.0.3}{172.21.0.3:9300}{cdfhilmrstw}}, term: 2, version: 27, reason: ApplyCommitRequest{term=2, version=27, sourceNode={elasticsearch_2}{nNcPzsX_Suqhf8a1e_-reg}{yoPMF3tcRwiAoAVA4dARvQ}{elasticsearch_2}{172.21.0.2}{172.21.0.2:9300}{cdfhilmrstw}{ml.allocated_processors_double=4.0, ml.machine_memory=4088406016, ml.max_jvm_size=536870912, xpack.installed=true, ml.allocated_processors=4}}",
+  "message": "master node changed {previous [], current [{elasticsearch02}{nNcPzsX_Suqhf8a1e_-reg}{yoPMF3tcRwiAoAVA4dARvQ}{elasticsearch02}{172.21.0.2}{172.21.0.2:9300}{cdfhilmrstw}]}, added {{elasticsearch02}{nNcPzsX_Suqhf8a1e_-reg}{yoPMF3tcRwiAoAVA4dARvQ}{elasticsearch02}{172.21.0.2}{172.21.0.2:9300}{cdfhilmrstw}, {elasticsearch03}{83n5XFMrSnuF4Qo5rQUB7Q}{nQphI1KSRkSBGaApKIMyjA}{elasticsearch03}{172.21.0.3}{172.21.0.3:9300}{cdfhilmrstw}}, term: 2, version: 27, reason: ApplyCommitRequest{term=2, version=27, sourceNode={elasticsearch02}{nNcPzsX_Suqhf8a1e_-reg}{yoPMF3tcRwiAoAVA4dARvQ}{elasticsearch02}{172.21.0.2}{172.21.0.2:9300}{cdfhilmrstw}{ml.allocated_processors_double=4.0, ml.machine_memory=4088406016, ml.max_jvm_size=536870912, xpack.installed=true, ml.allocated_processors=4}}",
   "ecs.version": "1.2.0",
   "service.name": "ES_ECS",
   "event.dataset": "elasticsearch.server",
-  "process.thread.name": "elasticsearch[elasticsearch_1][clusterApplierService#updateTask][T#1]",
+  "process.thread.name": "elasticsearch[elasticsearch01][clusterApplierService#updateTask][T#1]",
   "log.logger": "org.elasticsearch.cluster.service.ClusterApplierService",
-  "elasticsearch.node.name": "elasticsearch_1",
+  "elasticsearch.node.name": "elasticsearch01",
   "elasticsearch.cluster.name": "docker-cluster"
 }
 ```
