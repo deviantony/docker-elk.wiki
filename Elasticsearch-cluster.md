@@ -144,6 +144,20 @@ Example:
       node.max_local_storage_nodes: '3'
 ```
 
+In Elastic v8, nodes cannot share the data path so each node must have its own data path on a shared volume, in Swarm mode, this can be done via (`path.data` is relative to `$ES_HOME`):
+
+Example:
+
+```yaml
+# docker-compose.yml
+
+  elasticsearch:
+    environment:
+      path.data: ./elasticsearch.{{.Task.Slot}}
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+```
+
 #### Scaling out
 
 Start the ELK stack with multiple `elasticsearch` replicas:
