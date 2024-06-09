@@ -144,7 +144,7 @@ Example:
       node.max_local_storage_nodes: '3'
 ```
 
-In Elastic v8, nodes cannot share the data path so each node must have its own data path on a shared volume, in Swarm mode, this can be done via (`path.data` is relative to `$ES_HOME`):
+In Elastic v8+, nodes cannot share the data path so each node must have its own data path on a shared volume, in Swarm mode, this can be done via (`path.data` is relative to `$ES_HOME`):
 
 Example:
 
@@ -157,6 +157,8 @@ Example:
     volumes:
       - elasticsearch-data:/usr/share/elasticsearch/data
 ```
+
+The same thing can be applied to Compose mode by giving each node its own directory on the shared volume
 
 #### Scaling out
 
